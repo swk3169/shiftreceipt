@@ -1,0 +1,10 @@
+{
+  "store": { "id": "demo-store", "name": "Demo Market", "isDemo": true },
+  "exceptions": [
+    { "title": "Fridge B at 8.4°C", "note": "Door seal looks loose. Moved dairy to Fridge A.", "category": "Fridge", "urgency": "urgent", "status": "open", "createdByLabel": "Mina · Evening", "carriedCount": 1 },
+    { "title": "Eggs sold out", "note": "Supplier truck due 10am. Sign is on the shelf.", "category": "Stock", "urgency": "normal", "status": "open", "createdByLabel": "Jun · Afternoon", "acknowledgedByLabel": "Mina", "carriedCount": 1 },
+    { "title": "Cracked tile by entrance", "note": "Cone placed. Photo sent to landlord.", "category": "Facility", "urgency": "normal", "status": "open", "createdByLabel": "Mina · Evening", "carriedCount": 0 },
+    { "title": "Regular asked for oat milk", "note": "Third request this week. Consider small order.", "category": "Customer", "urgency": "low", "status": "open", "createdByLabel": "Sara · Morning", "carriedCount": 2 },
+    { "title": "Card reader rebooted", "note": "Working again after restart.", "category": "Facility", "urgency": "normal", "status": "resolved", "createdByLabel": "Jun · Afternoon", "acknowledgedByLabel": "Mina", "resolvedByLabel": "Mina", "carriedCount": 0 }
+  ]
+}

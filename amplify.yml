@@ -1,0 +1,18 @@
+# Proposed Amplify Hosting build spec for the current static prototype.
+# Re-check after the frontend is migrated; if a Vite/React build is adopted,
+# replace the build command and set baseDirectory to the build output (dist).
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "ShiftReceipt static prototype - no build step"
+  artifacts:
+    baseDirectory: .
+    files:
+      - index.html
+      - styles.css
+      - app.js
+      - data-adapter.js
+  cache:
+    paths: []

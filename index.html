@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>ShiftReceipt — nothing unresolved disappears</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-inner">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span class="brand">ShiftReceipt</span>
+    <span id="shiftLabel" class="shift-pill">Evening shift</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Only what's<br>unresolved stays.</h1>
+    <p>Leave a photo and one line.<br>The next shift sees it. Nothing disappears.</p>
+  </section>
+
+  <section class="owner" aria-labelledby="ownerTitle">
+    <div class="owner-head">
+      <span class="owner-badge">OWNER</span>
+      <h2 id="ownerTitle">Morning summary</h2>
+    </div>
+    <div class="stats" role="group" aria-label="Open items summary">
+      <div class="stat"><strong id="statOpen">0</strong><span>to fix</span></div>
+      <div class="stat urgent"><strong id="statUrgent">0</strong><span>urgent</span></div>
+      <div class="stat"><strong id="statCarried">0</strong><span>carried over</span></div>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+    <p id="progressText" class="progress-text"></p>
+    <p id="ownerSummary" class="owner-line"></p>
+    <p id="repeatSummary" class="owner-repeat"></p>
+  </section>
+
+  <section class="queue-section" aria-labelledby="queueTitle">
+    <div class="section-head">
+      <div>
+        <span class="role-badge">STAFF</span>
+        <h2 id="queueTitle">Needs attention</h2>
+      </div>
+      <span id="queueCount" class="count" aria-label="open items"></span>
+    </div>
+    <div id="queue" class="queue"></div>
+    <details class="done-box">
+      <summary>Done today <span id="resolvedCount" class="done-count">0</span></summary>
+      <div id="resolvedList" class="resolved"></div>
+    </details>
+  </section>
+
+  <form id="addForm" class="add" aria-labelledby="addTitle">
+    <span class="role-badge">STAFF</span>
+    <h2 id="addTitle">Leave a note</h2>
+    <p class="add-sub">One line is enough. A photo makes it undeniable.</p>
+
+    <label for="titleInput">What happened?</label>
+    <input id="titleInput" required maxlength="60" autocomplete="off" placeholder="e.g. Eggs sold out">
+
+    <label for="noteInput">One line for the next shift</label>
+    <input id="noteInput" required maxlength="90" autocomplete="off" placeholder="e.g. Supplier truck due 10am">
+
+    <div class="row">
+      <div>
+        <label for="categoryInput">Category</label>
+        <select id="categoryInput">
+          <option>Stock</option><option>Fridge</option><option>Damage</option>
+          <option>Customer</option><option>Facility</option>
+        </select>
+      </div>
+      <div>
+        <label for="urgencyInput">Urgency</label>
+        <select id="urgencyInput">
+          <option value="urgent">Urgent</option>
+          <option value="normal" selected>Normal</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="photo-btn" for="photoInput">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span id="photoLabel">Add photo evidence</span>
+    </label>
+    <input id="photoInput" type="file" accept="image/*" class="visually-hidden">
+    <img id="photoPreview" class="photo-preview" alt="Photo evidence preview" hidden>
+
+    <button class="primary" type="submit">Leave it for the next shift</button>
+  </form>
+
+  <button id="resetBtn" class="text-btn" type="button">Reset demo</button>
+  <footer>Local prototype · Sample data only</footer>
+</main>
+
+<nav class="bottombar" aria-label="Shift actions">
+  <button id="nextShiftBtn" class="bottom-primary" type="button">
+    Hand over to next shift
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="data-adapter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
